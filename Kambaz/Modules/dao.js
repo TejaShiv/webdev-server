@@ -1,21 +1,13 @@
-import db from "../Database/index.js";
+import model from "./model.js";
+import { v4 as uuidv4 } from "uuid";
 
-export function findModulesForCourse(courseId) {
-  return db.modules.filter((m) => m.course === courseId);
-}
+export const findModulesForCourse = (courseId) => model.find({ course: courseId });
+export const findModuleById = (moduleId) => model.findById(moduleId);
 
-export function createModule(module) {
-  const newModule = { ...module, _id: Date.now().toString() };
-  db.modules = [...db.modules, newModule];
-  return newModule;
-}
+export const createModule = (module) =>
+  model.create({ ...module, _id: module._id ?? uuidv4() });
 
-export function updateModule(moduleId, moduleUpdates) {
-  const module = db.modules.find((m) => m._id === moduleId);
-  if (module) Object.assign(module, moduleUpdates);
-  return module;
-}
+export const updateModule = (moduleId, moduleUpdates) =>
+  model.updateOne({ _id: moduleId }, { $set: moduleUpdates });
 
-export function deleteModule(moduleId) {
-  db.modules = db.modules.filter((m) => m._id !== moduleId);
-}
+export const deleteModule = (moduleId) => model.deleteOne({ _id: moduleId });

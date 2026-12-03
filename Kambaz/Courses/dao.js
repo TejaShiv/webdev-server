@@ -1,25 +1,13 @@
-import db from "../Database/index.js";
+import model from "./model.js";
+import { v4 as uuidv4 } from "uuid";
 
-export function findAllCourses() {
-  return db.courses;
-}
+export const findAllCourses = () => model.find();
+export const findCourseById = (courseId) => model.findById(courseId);
 
-export function findCourseById(courseId) {
-  return db.courses.find((c) => c._id === courseId);
-}
+export const createCourse = (course) =>
+  model.create({ ...course, _id: course._id ?? uuidv4() });
 
-export function createCourse(course) {
-  const newCourse = { ...course, _id: Date.now().toString() };
-  db.courses = [...db.courses, newCourse];
-  return newCourse;
-}
+export const updateCourse = (courseId, courseUpdates) =>
+  model.updateOne({ _id: courseId }, { $set: courseUpdates });
 
-export function updateCourse(courseId, courseUpdates) {
-  const course = db.courses.find((c) => c._id === courseId);
-  if (course) Object.assign(course, courseUpdates);
-  return course;
-}
-
-export function deleteCourse(courseId) {
-  db.courses = db.courses.filter((c) => c._id !== courseId);
-}
+export const deleteCourse = (courseId) => model.deleteOne({ _id: courseId });

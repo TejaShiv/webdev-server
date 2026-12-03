@@ -5,6 +5,7 @@ import CourseModel from "./Kambaz/Courses/model.js";
 import ModuleModel from "./Kambaz/Modules/model.js";
 import UserModel from "./Kambaz/Users/model.js";
 import EnrollmentModel from "./Kambaz/Enrollments/model.js";
+import AssignmentModel from "./Kambaz/Assignments/model.js";
 
 const load = (name) =>
   JSON.parse(readFileSync(`./Kambaz/Database/${name}.json`, "utf-8"));
@@ -19,6 +20,7 @@ const pairs = [
   [ModuleModel, "modules"],
   [UserModel, "users"],
   [EnrollmentModel, "enrollments"],
+  [AssignmentModel, "assignments"],
 ];
 
 for (const [model, name] of pairs) {

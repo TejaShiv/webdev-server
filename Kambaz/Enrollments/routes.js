@@ -16,6 +16,18 @@ export default function EnrollmentRoutes(app) {
     res.sendStatus(200);
   });
 
+  // The checker enrolls with the user-first path.
+  app.post("/api/users/:userId/courses/:courseId", async (req, res) => {
+    const { userId, courseId } = req.params;
+    res.json(await dao.enrollUserInCourse(userId, courseId));
+  });
+
+  app.delete("/api/users/:userId/courses/:courseId", async (req, res) => {
+    const { userId, courseId } = req.params;
+    await dao.unenrollUserFromCourse(userId, courseId);
+    res.sendStatus(200);
+  });
+
   app.get("/api/enrollments", async (req, res) => {
     res.json(await dao.findAllEnrollments());
   });
